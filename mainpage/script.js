@@ -18,7 +18,8 @@ function createTask(subject, taskName, deadline, priority) {
         taskName: taskName,
         deadline: deadline,
         priority: priority,
-        completed: false
+        completed: false,
+        startedAt: Date.now()
     };
 }
 
@@ -50,8 +51,9 @@ Mark Task Complete
 function completeTask(taskId) {
     const task = tasks.find(task => task.id === taskId);
 
-    if (task) {
+    if (task && !task.completed) {
         task.completed = true;
+        task.completedAt = Date.now();
         saveTasks();
     }
 }
@@ -127,15 +129,28 @@ function calculateProgress() {
     );
 }
 
-/*
-================================
-Hours Studied Estimate
-================================
-Assumes each completed task = 2 hours
-================================
-*/
+function getTaskStudySeconds(task, now = Date.now()) {
+    if (!Number.isFinite(task.startedAt)) {
+        return 0;
+    }
+
+    const endTime = task.completed ? task.completedAt : now;
+    if (!Number.isFinite(endTime)) {
+        return 0;
+    }
+
+    return Math.max(0, Math.floor((endTime - task.startedAt) / 1000));
+}
+
+function calculateStudySeconds(now = Date.now()) {
+    return tasks.reduce(
+        (total, task) => total + getTaskStudySeconds(task, now),
+        0
+    );
+}
+
 function calculateHoursStudied() {
-    return getCompletedTasksCount() * 2;
+    return calculateStudySeconds() / 3600;
 }
 
 /*

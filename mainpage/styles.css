@@ -123,6 +123,11 @@ main {
 	color: #65758b;
 }
 
+.task-study-time {
+	display: block;
+	font-size: 14px;
+}
+
 .task-list strong {
 	color: #243247;
 }
