@@ -36,8 +36,14 @@
                     <label for="subject">Subject:</label>
                     <input type="text" id="subject" name="subject" placeholder="e.g., Database Systems">
 
-                    <label for="task">Task:</label>
+                    <label for="task">Task Name:</label>
                     <input type="text" id="task" name="task" placeholder="e.g., Finish SQL assignment">
+
+                    <label for="event-type">Type:</label>
+                    <select id="event-type" name="eventType">
+                        <option value="Assignment">Assignment</option>
+                        <option value="Test">Test</option>
+                    </select>
 
                     <label for="deadline">Deadline:</label>
                     <input type="date" id="deadline" name="deadline">
@@ -49,15 +55,35 @@
                         <option>Low</option>
                     </select>
 
-                    <button type="submit" class="button">Add Task</button>
+                    <button type="submit" class="button">Add to Planner</button>
                 </form>
 
+                <section class="calendar-section" aria-labelledby="calendar-heading">
+                    <h3 id="calendar-heading">Assignment &amp; Test Calendar</h3>
+                    <div class="calendar-header">
+                        <button type="button" id="calendar-previous" aria-label="Previous month">&larr;</button>
+                        <h4 id="calendar-month" aria-live="polite"></h4>
+                        <button type="button" id="calendar-next" aria-label="Next month">&rarr;</button>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+                    <div id="calendar-grid" class="calendar-grid" aria-label="Calendar dates"></div>
+                    <div class="selected-day">
+                        <h4 id="selected-day-title" aria-live="polite"></h4>
+                        <ul id="selected-day-events"></ul>
+                    </div>
+                </section>
+
                 <div class="task-list">
-                    <h3>Upcoming Task</h3>
-                    <ul>
-                        <li><strong>CPSC32:</strong> Insert sample data into Economic_indicators table - <em>Due Oct 12</em></li>
-                        <li><strong>CPSC 349:</strong> HTML/CSS milestone submission - <em>Due Oct 15</em></li>                        
-                    </ul>
+                    <h3>Assignments &amp; Tests</h3>
+                    <ul></ul>
                 </div>
             </section>
 
@@ -68,7 +94,11 @@
                 <div class="progress-summary">
                     <div class="progress-card">
                         <h3>Hours Studied</h3>
-                        <p>26 hrs</p>
+                        <p id="study-time-display">0h 00m 00s</p>
+                        <div class="study-timer-controls">
+                            <button type="button" id="study-timer-toggle" aria-pressed="false">Start timer</button>
+                            <span id="study-timer-status">Timer paused</span>
+                        </div>
                     </div>
                     <div class="progress-card">
                         <h3>Upcoming Deadlines</h3>

@@ -112,6 +112,128 @@ main {
 	border-top: 1px solid #dce3ee;
 }
 
+.calendar-section {
+	margin-top: 32px;
+}
+
+.calendar-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.calendar-header h4 {
+	margin: 0;
+	color: #243247;
+	font-size: 20px;
+}
+
+.calendar-header button,
+.calendar-day {
+	border: 1px solid #dce3ee;
+	border-radius: 8px;
+	background: #fff;
+	color: #243247;
+	font: inherit;
+}
+
+.calendar-header button {
+	min-width: 40px;
+	min-height: 40px;
+	cursor: pointer;
+}
+
+.calendar-header button:hover,
+.calendar-header button:focus-visible,
+.calendar-day:hover,
+.calendar-day:focus-visible {
+	border-color: rgb(79, 79, 226);
+	outline-color: rgb(79, 79, 226);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.calendar-weekdays {
+	margin-bottom: 6px;
+	color: #65758b;
+	font-size: 14px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.calendar-day {
+	display: flex;
+	min-height: 104px;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	padding: 8px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.calendar-day-number {
+	font-weight: 700;
+}
+
+.calendar-day.other-month {
+	background: #f8f9ff;
+	color: #8a96a8;
+}
+
+.calendar-day.today {
+	border-color: rgb(79, 79, 226);
+}
+
+.calendar-day.selected {
+	box-shadow: inset 0 0 0 1px rgb(79, 79, 226);
+}
+
+.calendar-event {
+	overflow: hidden;
+	padding: 2px 4px;
+	border-radius: 4px;
+	background: #eef0ff;
+	color: #243247;
+	font-size: 12px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.calendar-event-test {
+	background: #fff1df;
+}
+
+.calendar-event.completed {
+	text-decoration: line-through;
+}
+
+.calendar-more {
+	color: #65758b;
+	font-size: 12px;
+}
+
+.selected-day {
+	margin-top: 20px;
+}
+
+.selected-day h4 {
+	margin: 0 0 8px;
+	color: #243247;
+}
+
+.selected-day ul {
+	margin: 0;
+	padding-left: 20px;
+}
+
 /*Task List Styles*/
 .task-list h3,
 .progress-card h3 {
@@ -123,9 +245,24 @@ main {
 	color: #65758b;
 }
 
-.task-study-time {
+.task-countdown {
 	display: block;
 	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.task-countdown.is-overdue {
+	color: #b42318;
+	font-weight: 700;
+}
+
+.task-countdown.is-due-today {
+	color: #8a5b00;
+	font-weight: 700;
+}
+
+.task-countdown.is-completed {
+	color: #65758b;
 }
 
 .task-list strong {
@@ -156,6 +293,39 @@ main {
 	color: rgb(79, 79, 226);
 	font-size: 28px;
 	font-weight: 700;
+}
+
+.study-timer-controls {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+#study-timer-toggle {
+	padding: 8px 14px;
+	border: 0;
+	border-radius: 8px;
+	background: rgb(79, 79, 226);
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+#study-timer-toggle:hover,
+#study-timer-toggle:focus-visible {
+	background: #3d3db8;
+}
+
+#study-timer-toggle:focus-visible {
+	outline: 2px solid #243247;
+	outline-offset: 2px;
+}
+
+#study-timer-status {
+	color: #65758b;
+	font-size: 14px;
 }
 
 /*Footer Styles*/
@@ -189,5 +359,29 @@ footer p {
 
 	.planner-form {
 		grid-template-columns: 1fr;
+	}
+
+	.screen {
+		padding: 24px;
+	}
+
+	.calendar-weekdays,
+	.calendar-grid {
+		gap: 3px;
+	}
+
+	.calendar-weekdays {
+		font-size: 12px;
+	}
+
+	.calendar-day {
+		min-height: 76px;
+		padding: 4px;
+		font-size: 13px;
+	}
+
+	.calendar-event,
+	.calendar-more {
+		font-size: 10px;
 	}
 }

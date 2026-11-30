@@ -5,21 +5,25 @@
 
 // Task Storage
 let tasks = [];
+let studyTimer = {
+    elapsedMilliseconds: 0,
+    startedAt: null
+};
 
 /*
 ================================
 Task Object Creation
 ================================
 */
-function createTask(subject, taskName, deadline, priority) {
+function createTask(subject, taskName, deadline, priority, eventType = "Assignment") {
     return {
         id: Date.now(),
         subject: subject,
         taskName: taskName,
         deadline: deadline,
         priority: priority,
-        completed: false,
-        startedAt: Date.now()
+        eventType: eventType,
+        completed: false
     };
 }
 
@@ -53,7 +57,6 @@ function completeTask(taskId) {
 
     if (task && !task.completed) {
         task.completed = true;
-        task.completedAt = Date.now();
         saveTasks();
     }
 }
@@ -129,28 +132,42 @@ function calculateProgress() {
     );
 }
 
-function getTaskStudySeconds(task, now = Date.now()) {
-    if (!Number.isFinite(task.startedAt)) {
-        return 0;
+function startStudyTimer(now = Date.now()) {
+    if (studyTimer.startedAt !== null) {
+        return;
     }
 
-    const endTime = task.completed ? task.completedAt : now;
-    if (!Number.isFinite(endTime)) {
-        return 0;
+    studyTimer.startedAt = now;
+    saveStudyTimer();
+}
+
+function pauseStudyTimer(now = Date.now()) {
+    if (studyTimer.startedAt === null) {
+        return;
     }
 
-    return Math.max(0, Math.floor((endTime - task.startedAt) / 1000));
+    studyTimer.elapsedMilliseconds += Math.max(0, now - studyTimer.startedAt);
+    studyTimer.startedAt = null;
+    saveStudyTimer();
+}
+
+function isStudyTimerRunning() {
+    return studyTimer.startedAt !== null;
+}
+
+function getStudyTimerMilliseconds(now = Date.now()) {
+    const runningMilliseconds = studyTimer.startedAt === null
+        ? 0
+        : Math.max(0, now - studyTimer.startedAt);
+    return studyTimer.elapsedMilliseconds + runningMilliseconds;
 }
 
 function calculateStudySeconds(now = Date.now()) {
-    return tasks.reduce(
-        (total, task) => total + getTaskStudySeconds(task, now),
-        0
-    );
+    return Math.floor(getStudyTimerMilliseconds(now) / 1000);
 }
 
 function calculateHoursStudied() {
-    return calculateStudySeconds() / 3600;
+    return getStudyTimerMilliseconds() / 3600000;
 }
 
 /*
@@ -179,6 +196,10 @@ function saveTasks() {
     );
 }
 
+function saveStudyTimer() {
+    localStorage.setItem("studyPlannerStudyTimer", JSON.stringify(studyTimer));
+}
+
 /*
 ================================
 Local Storage Load
@@ -194,9 +215,33 @@ function loadTasks() {
     }
 }
 
+function loadStudyTimer() {
+    const savedTimer = localStorage.getItem("studyPlannerStudyTimer");
+    if (!savedTimer) {
+        return;
+    }
+
+    const parsedTimer = JSON.parse(savedTimer);
+    if (
+        !parsedTimer ||
+        !Number.isFinite(parsedTimer.elapsedMilliseconds) ||
+        parsedTimer.elapsedMilliseconds < 0 ||
+        (parsedTimer.startedAt !== null &&
+            (!Number.isFinite(parsedTimer.startedAt) || parsedTimer.startedAt < 0))
+    ) {
+        throw new Error("Saved study timer data is invalid.");
+    }
+
+    studyTimer = {
+        elapsedMilliseconds: parsedTimer.elapsedMilliseconds,
+        startedAt: parsedTimer.startedAt
+    };
+}
+
 /*
 ================================
 Application Startup
 ================================
 */
 loadTasks();
+loadStudyTimer();
