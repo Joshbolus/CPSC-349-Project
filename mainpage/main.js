@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
 	const getTasks = () => apiAvailable ? window.getTasks() : localTasks;
 	const saveLocalTasks = () => localStorage.setItem("studyPlannerTasks", JSON.stringify(localTasks));
 
+	// =================================
+	// Utility functions
+	// =================================
 	function formatStudyTime(totalMilliseconds) {
 		const totalSeconds = Math.floor(totalMilliseconds / 1000);
 		const hours = Math.floor(totalSeconds / 3600);
@@ -64,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		const [year, month, day] = value.split("-").map(Number);
 		return new Date(year, month - 1, day);
 	}
-
+	
 	function getDeadlineCountdown(task, now = new Date()) {
 		if (task.completed) return { text: "Completed", status: "completed" };
 		if (!task.deadline) return { text: "No due date", status: "no-date" };
@@ -111,6 +114,9 @@ document.addEventListener("DOMContentLoaded", () => {
 		});
 	}
 
+	// =================================
+	// Rendering functions
+	// =================================
 	function renderSelectedDay() {
 		if (!selectedDayTitle || !selectedDayEvents) return;
 
